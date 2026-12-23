@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاحص المتاجر</title>
+<meta name="claude:search" content="أداة عربية لتحليل المتاجر الإلكترونية والمواقع ورفع معدل التحويل. تدخل الرابط والمجال والسوق والأرقام والسكرين شوتس والمنافسين فتحصل على قمع المبيعات ونقاط القوة والضعف وخطة تحسين. E-commerce CRO audit tool.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div><h1>فاحص المتاجر</h1><div class="mute">تحليل، خطة تحسين، ومتابعة لكل متجر</div></div>
+<div class="actions"><button id="goHome">متاجري</button><button id="goTools">أدوات النمو</button><button id="goNew" class="main">+ تحليل جديد</button></div>
+</div></header>
+<main class="wrap">
+<div id="toast" class="mute" role="status"></div>
+<div data-view="home"><div id="kpis" class="tiles"></div><div id="storeList" class="cards"></div></div>
+<div data-view="store" hidden></div>
+<div data-view="tools" hidden></div>
+<div data-view="wizard" hidden>
+<nav id="nav"></nav>
+
+<section data-tab="0">
+<h2>المتجر والسوق</h2>
+<label>حالة المتجر<select id="stage"><option value="live">متجر شغال وعنده مبيعات</option><option value="new">متجر جديد أو لسه ما انطلقش (مفيش أرقام)</option></select></label>
+<div class="grid">
+<label>رابط المتجر<input id="url" dir="ltr" placeholder="https://"></label>
+<label>اسم المتجر<input id="name"></label>
+<label>المجال<select id="niche"><option>ملابس وأزياء</option><option>تجميل وعناية</option><option>إلكترونيات</option><option>أغذية ومشروبات</option><option>منزل وأثاث</option><option>مكملات وصحة</option><option>أطفال</option><option>إكسسوارات ومجوهرات</option><option>خدمات / SaaS / توليد عملاء</option><option>أخرى</option></select></label>
+<label>تفاصيل المجال والجمهور<input id="detail" placeholder="مثال: عبايات، سيدات 25-40"></label>
+<label>المنصة<select id="platform"><option>Shopify</option><option>سلة</option><option>زد</option><option>WooCommerce</option><option>إيزي أوردرز (EasyOrders)</option><option>YouCan</option><option>Lightfunnels</option><option>ExpandCart</option><option>Wix</option><option>Magento</option><option>برمجة خاصة</option><option>أخرى</option><option>غير معروف</option></select></label>
+<label id="platformBox" hidden>اسم المنصة<input id="platformOther"></label>
+<label>لغة التقرير<select id="lang"><option>العربية</option><option>English</option></select></label>
+</div>
+<h3>الأسواق</h3><div class="chips" id="markets"></div>
+<label>دول أخرى (اكتب الاسم، وافصل بفاصلة)<input id="other" placeholder="مثال: العراق، المغرب، تركيا"></label>
+<h3>المنافسون (اختياري)</h3>
+<div class="chips"><label><input type="checkbox" id="compare" checked>أضف مقارنة بالمنافسين للتقرير</label></div>
+<div id="compBox"><div class="mute">لو مش عارفهم سيب الخانات فاضية، أو خليني أرشح لك.</div>
+<div class="grid"><input id="c1" placeholder="رابط أو اسم" aria-label="منافس 1"><input id="c2" placeholder="رابط أو اسم" aria-label="منافس 2"><input id="c3" placeholder="رابط أو اسم" aria-label="منافس 3"></div>
+<p><button id="suggest">رشّحلي منافسين</button> <span class="mute" id="suggestNote" role="status"></span></p><div id="suggested"></div></div>
+</section>
+
+<section data-tab="1" hidden>
+<div id="liveBox"><h2>أرقام المتجر (آخر 30 يوم)</h2>
+<div class="mute">كل الخانات اختيارية.</div>
+<div class="grid" id="nums"></div>
+<h3>أهدافك لكل مرحلة %</h3>
+<div class="mute">قيم مبدئية افتراضية وليست معيارًا للسوق. عدّلها حسب مجالك.</div>
+<div class="grid" id="targets"></div>
+<div id="funnel"></div></div>
+<div id="newBox" hidden><h2>اقتصاديات الإطلاق</h2>
+<div class="mute">تقديرات قبل ما تصرف على الإعلانات: أقصى تكلفة طلب تقدر تتحملها من غير خسارة.</div>
+<div class="grid" id="plan"></div><div id="econ"></div></div>
+</section>
+
+<section data-tab="2" hidden>
+<h2>فحص صفحات المتجر</h2>
+<div class="mute">افتح متجرك من الموبايل وجاوب. البنود تتغير حسب السوق المختار.</div>
+<div id="score"></div><div id="checks"></div>
+</section>
+
+<section data-tab="3" hidden>
+<h2>أدلة من المتجر</h2>
+<div class="mute">الأداة لا تستطيع فتح الرابط بنفسها. السكرين شوتس وبيانات الصفحة هي التي تجعل التحليل مبنيًا على متجرك الفعلي.</div>
+<h3>سكرين شوتس (الرئيسية، المنتج، السلة، الدفع)</h3>
+<input type="file" id="shots" accept="image/png,image/jpeg,image/webp" multiple><div class="mute" id="shotNote"></div>
+<h3>ساحب بيانات الصفحة</h3>
+<div class="mute">انسخ الكود، افتح صفحة المنتج على الكمبيوتر، اضغط F12 ثم Console، الصقه واضغط Enter. سينسخ ملخص الصفحة، فالصقه في الخانة بالأسفل.</div>
+<pre id="snip"></pre><button id="copySnip">نسخ الكود</button> <span class="mute" id="copyNote"></span>
+<label style="margin-top:12px">بيانات أو نصوص الصفحة<textarea id="page" rows="8" maxlength="12000"></textarea></label>
+</section>
+
+<section data-tab="4" hidden>
+<h2>التقرير</h2>
+<label><input type="checkbox" id="web" checked>ابحث في الويب عن المتجر والمنافسين والسوق</label>
+<p><button class="main" id="run">حلّل المتجر</button> <button id="stop" hidden>إيقاف</button></p>
+<div id="status" class="mute" role="status"></div>
+<div id="dlbar" class="exports" hidden></div><div id="savedNote" class="mute"></div>
+<div id="report"></div>
+</section>
+</div>
+</main>
+<script src="app.js"></script>
+<script src="tools.js"></script>
+</body>
+</html>
